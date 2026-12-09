@@ -2,13 +2,18 @@
 
 The samples are **not stored in this repository**. Download each one from its original source below, then check its SHA-256 hash before you use it.
 
-All samples are Windows x64 executables (PE32+). The course uses them for **static analysis only**.
+All samples are Windows x64 PE files (PE32+): executables, plus two kernel drivers in part 2. The course uses them for **static analysis only**.
 
-> **Warning:** `Dropper.Z0F` and `Malware.Z0F` are teaching samples, but their code really downloads and runs files. Work inside a virtual machine and never run any sample.
+> **Warning:** `Dropper.Z0F` and `Malware.Z0F` are teaching samples, but their code really downloads and runs files. `flareon.exe` really encrypts files. `HEVD_vulnerable.sys` is vulnerable on purpose: never install or load it. Work inside a virtual machine and never run any sample.
 
-The GitHub links below point to a fixed commit, so the files and hashes do not change if the source repository is updated.
+The GitHub links below point to a fixed commit or release, so the files and hashes do not change if the source repository is updated.
 
-## Lab samples
+- [Part 1 samples (labs 1 to 4)](#part-1-labs-1-to-4)
+- [Part 2 samples (labs 5 to 8)](#part-2-labs-5-to-8)
+
+## Part 1 (labs 1 to 4)
+
+### Lab samples
 
 | Lab | File | Download | SHA-256 | License |
 |---|---|---|---|---|
@@ -19,7 +24,7 @@ The GitHub links below point to a fixed commit, so the files and hashes do not c
 | 3 | `RunDLL.exe` | [Z0FCourse, Chapter 6 - DLL](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering/raw/ee4b07095d6f81ba5e5c7e0b70f7cb39e3af83b1/FilesNeeded/Chapter%206%20-%20DLL/RunDLL.exe) | `2e638b41b126a035c1394f43a62e78800502501fe0961b05ce9a07ef6cb54cb1` | AGPL-3.0 |
 | 4 | `CrackMe_By_InDuLgEo_V1.exe` | [crackmes.one: InDuLgEo's CrackMe_By_InDuLgEo_V1](https://crackmes.one/crackme/6861509baadb6eeafb398de7) | `cf93da2cdc4234e2c937823e97ecf869c0bfaaa875b1ef85aecd9dd475fafb8b` | Uploaded to crackmes.one by InDuLgEo (AoRE) |
 
-### Lab 4 download
+#### Lab 4 download
 
 1. Download the zip from the crackme page. The zip password is `crackmes.one`.
 2. The zip (`crackme-by-indulgeo-v1.zip`, SHA-256 `b31398b7fc97e217559b42b733fc96589036b417f8a7820ee9b9f1f83f6ae12a`) contains `crackme-by-indulgeo-v1.rar`.
@@ -27,7 +32,7 @@ The GitHub links below point to a fixed commit, so the files and hashes do not c
 
 The file is packed with UPX. You unpack it yourself during lab 4, so do not download an unpacked copy.
 
-## Answer key: PDBs and sources
+### Answer key: PDBs and sources
 
 The authors also publish debug symbols (PDB) and source code. Lab 1 uses `track5_3.pdb` to check your work. Use the rest only after you finish a lab, to compare against your own analysis.
 
@@ -42,6 +47,57 @@ The authors also publish debug symbols (PDB) and source code. Lab 1 uses `track5
 | 3 | `RunDLL.pdb` | [DebugFiles/RunDLL](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering/raw/ee4b07095d6f81ba5e5c7e0b70f7cb39e3af83b1/FilesNeeded/Chapter%206%20-%20DLL/DebugFiles/RunDLL/RunDLL.pdb) | `2bc186094659234d2e975d117f6df741bd3db09e559b8dc4e0c5882f267af6a6` |
 | 3 | `DLL.h`, `DLL.cpp`, `RunDLL.cpp` | [DLL sources](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering/tree/ee4b07095d6f81ba5e5c7e0b70f7cb39e3af83b1/FilesNeeded/Chapter%206%20-%20DLL) | `59aacd7b444a27e6f6ad77371655d0aaad02e6191171b41a9a2b7d927eb9dd6b`, `68071c9ed51c7cd348aa464ef84b34a5f24344d8ec6bc0b4f739fec9c6c1dbbe`, `161a97a66999e447f50a706faeb764fc0edad8ba38e4822bac40f2eb908a541f` |
 
+## Part 2 (labs 5 to 8)
+
+### Lab samples
+
+| Lab | File | Download | SHA-256 | License |
+|---|---|---|---|---|
+| 5 | `checksum.exe` | [FLARE-On 11 challenges](https://flare-on.com/files/Flare-On11_Challenges.zip), inside `checksum.7z` | `9a08155ddcd2b88164a9661fa19c491e6e4f6331d8b17851497eaaca7d765580` | No license stated; public FLARE-On challenge |
+| 5 | `track7_3.exe` | [Kaspersky xTraining RE101, Track 07](https://github.com/KasperskyLab/xtraining-re101/raw/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2007/track7_3.exe) | `93e72c053109fa3e57c8be2826d98825b46cb3ab6331eb1e2b9a0e2d03c7829c` | No license stated; public training material by Kaspersky |
+| 5 | `track8_main.exe` | [Kaspersky xTraining RE101, Track 08](https://github.com/KasperskyLab/xtraining-re101/raw/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2008/Code%201/main.exe) (`Code 1/main.exe`, rename it to `track8_main.exe`) | `2e0ad0ef0f5a1a247a25f9bbb6eb2b0f72908f94fdbf26aa417c28462205d877` | No license stated; public training material by Kaspersky |
+| 5 | `track9_3.exe` | [Kaspersky xTraining RE101, Track 09](https://github.com/KasperskyLab/xtraining-re101/raw/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2009/track9_3.exe) | `f18cb94666129f9809b4d34dd70de8d134a7fa26db4b3982e33d1f6f4104d551` | No license stated; public training material by Kaspersky |
+| 6 | `flareon.exe` | [FLARE-On 9 challenges](https://flare-on.com/files/Flare-On9_Challenges.zip), inside `09_encryptor.7z` | `c9aabbac4cb7aa9bad44c57d86e20120d5b7516e9a3fc4c1c0bbbbab601bbc0d` | No license stated; public FLARE-On challenge |
+| 6 | `SuspiciousFile.txt.Encrypted` | Same archive as `flareon.exe` | `469fd151afa6257826b8239fd7f2efd843aafad58c325c4f14decf3f836ef6c1` | No license stated; public FLARE-On challenge |
+| 7 | `ToxicMiner.exe` | [FLARE-On 13 challenges](https://flare-on.com/files/Flare-On13_Challenges.zip), inside `FLARE-On_13/Challenges/4-ToxicMiner.7z` | `ee3a410dc86ea45a45c2aaedd071dd39b58035f066f8c9a134c93d4537a28a93` | No license stated; public FLARE-On challenge, built on [cpuminer-multi](https://github.com/tpruvot/cpuminer-multi) (GPL-2.0) |
+| 8 | `HEVD_vulnerable.sys` | [HEVD v3.00 release](https://github.com/hacksysteam/HackSysExtremeVulnerableDriver/releases/download/v3.00/HEVD.3.00.zip), `driver/vulnerable/x64/HEVD.sys` | `bfa54bf396e0453c36afeb1b3a7a04e855532464440aa6b428e0a6308c8818f2` | GPL-3.0 |
+| 8 | `HEVD_secure.sys` | [HEVD v3.00 release](https://github.com/hacksysteam/HackSysExtremeVulnerableDriver/releases/download/v3.00/HEVD.3.00.zip), `driver/secure/x64/HEVD.sys` | `61e37eb5070ad4a99c7b82df45e054ed928ffbe5af6e7002a4d02062825ab352` | GPL-3.0 |
+
+#### FLARE-On downloads (labs 5 to 7)
+
+1. Download the three zips from the links above. The zips have no password. Each challenge inside is a 7z archive with the password `flare`.
+2. Extract the challenge archive with 7-Zip and check the hashes of the files inside.
+
+| Zip | SHA-256 of the zip (December 2026) | Challenge archive | Files you need |
+|---|---|---|---|
+| `Flare-On11_Challenges.zip` | `fea8333f3fb72ef8429f638c0ba4206b9c433d9e027a184365cfbcc949f380da` | `checksum.7z` | `checksum.exe` |
+| `Flare-On9_Challenges.zip` | `8a68663c5e26472cd041482779d3b1a456be2bef5010de12f91b98d29fd95635` | `09_encryptor.7z` | `flareon.exe`, `SuspiciousFile.txt.Encrypted` |
+| `Flare-On13_Challenges.zip` | `ed7982b83c4923069e416e2a4ce3cd1947e4de99f37fbca7c826883b2fe991e7` | `FLARE-On_13/Challenges/4-ToxicMiner.7z` | `ToxicMiner.exe` |
+
+The FLARE-On 13 zip also contains the official write-ups in `FLARE-On_13/Solutions`. Read `4_ ToxicMiner.pdf` only after you finish lab 7.
+
+#### HEVD download (lab 8)
+
+1. Download `HEVD.3.00.zip` (SHA-256 `9039dcc1ddff0714f218a02a08a05c480ebf252b82edcdc92e4e16762f133368`).
+2. Both builds are called `HEVD.sys`. Copy `driver/vulnerable/x64/HEVD.sys` as `HEVD_vulnerable.sys` and `driver/secure/x64/HEVD.sys` as `HEVD_secure.sys`.
+3. Put the two `HEVD.pdb` files in `_instructor`, not next to the drivers (see the answer key below).
+
+Never install or load either driver. Lab 8 only reads them in Ghidra.
+
+### Answer key: PDBs and sources
+
+Lab 8 uses the PDB of the vulnerable build to check your work. Use the rest only after you finish a lab, to compare against your own analysis.
+
+| Lab | File | Download | SHA-256 |
+|---|---|---|---|
+| 5 | `track7_3.pdb` | [Track 07](https://github.com/KasperskyLab/xtraining-re101/raw/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2007/track7_3.pdb) | `4e239d9055e3557ea98fae9ac64995815405cca3e5b8555fe7459e06f0d62381` |
+| 5 | `track7_3.cpp` | [Track 07](https://github.com/KasperskyLab/xtraining-re101/blob/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2007/track7_3.cpp) | `ee3be8904d2702db4c446ab8283364766695ea37489cc8c69ed99c7bf511297b` |
+| 5 | `main.go` (source of `track8_main.exe`) | [Track 08, Code 1](https://github.com/KasperskyLab/xtraining-re101/blob/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2008/Code%201/main.go) | `e4b9bb1f346615a845709f6fb974678ed62b4c6cf7d716b9aaddb84969b6e4d2` |
+| 5 | `track9_3.pdb` | [Track 09](https://github.com/KasperskyLab/xtraining-re101/raw/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2009/track9_3.pdb) | `47c249d5e862ef6d8bdaf3145cfabcfb89d08991ae854c80039357952446cd2b` |
+| 5 | `track9_3.rs` | [Track 09](https://github.com/KasperskyLab/xtraining-re101/blob/d38cd4fee11573e2075c41e8effef5656d3454d8/Track%2009/track9_3.rs) | `2714d3fac30dc4030a3df04faaa188be97e6915037ecdf5ea2b1668f7832a524` |
+| 8 | `HEVD.pdb` (vulnerable) | `HEVD.3.00.zip`, `driver/vulnerable/x64/HEVD.pdb` | `7b952d86ef6971d0a21e3e20626f97780204b0211dc82cbd9ed5cb0eb2113ec9` |
+| 8 | `HEVD.pdb` (secure) | `HEVD.3.00.zip`, `driver/secure/x64/HEVD.pdb` | `f8c3076f7a88cb14d6360d8dd9f100ed57da9268a07963b2efb3836b9cc1b7e7` |
+
 ## Folder layout used in the slides
 
 Put the files in this layout. Keep the PDBs and sources in `_instructor`, never next to a sample: Ghidra loads a matching PDB from the same folder automatically.
@@ -52,10 +108,18 @@ samples\
 ├─ lab2_z0f_malware\         Dropper.Z0F, Malware.Z0F
 ├─ lab3_z0f_dll\             DLL.dll, RunDLL.exe
 ├─ lab4_crackme_indulgeo\    CrackMe_By_InDuLgEo_V1.exe
+├─ lab5_languages\           checksum.exe, track7_3.exe, track8_main.exe, track9_3.exe
+├─ lab6_encryptor\           flareon.exe, SuspiciousFile.txt.Encrypted
+├─ lab7_toxicminer\          ToxicMiner.exe
+├─ lab8_hevd\                HEVD_vulnerable.sys, HEVD_secure.sys
 └─ _instructor\              PDBs and sources (answer key)
    ├─ lab1_track5_3\
    ├─ lab2_z0f_malware\
-   └─ lab3_z0f_dll\
+   ├─ lab3_z0f_dll\
+   ├─ lab5_languages\        track7_3.pdb, track7_3.cpp, main.go, track9_3.pdb, track9_3.rs
+   └─ lab8_hevd\
+      ├─ vulnerable\         HEVD.pdb
+      └─ secure\             HEVD.pdb
 ```
 
 ## Checking a hash
@@ -66,4 +130,4 @@ In PowerShell:
 Get-FileHash .\samples\lab1_track5_3\track5_3.exe -Algorithm SHA256
 ```
 
-The hash must match the table above. Upper or lower case does not matter.
+The hash must match the tables above. Upper or lower case does not matter.
