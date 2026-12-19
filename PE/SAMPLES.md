@@ -2,14 +2,15 @@
 
 The samples are **not stored in this repository**. Download each one from its original source below, then check its SHA-256 hash before you use it.
 
-All samples are Windows x64 PE files (PE32+): executables, plus two kernel drivers in part 2. The course uses them for **static analysis only**.
+All samples are Windows x64 PE files (PE32+): executables, plus two kernel drivers in part 2. Parts 1 and 2 use them for **static analysis only**. Part 3 runs four of them inside a virtual machine (see [Part 3](#part-3-labs-9-to-12)).
 
-> **Warning:** `Dropper.Z0F` and `Malware.Z0F` are teaching samples, but their code really downloads and runs files. `flareon.exe` really encrypts files. `HEVD_vulnerable.sys` is vulnerable on purpose: never install or load it. Work inside a virtual machine and never run any sample.
+> **Warning:** `Dropper.Z0F` and `Malware.Z0F` are teaching samples, but their code really downloads and runs files. `flareon.exe` really encrypts files. `HEVD_vulnerable.sys` is vulnerable on purpose: never install or load it. Work inside a virtual machine. Never run any sample except the four part 3 samples, exactly as the part 3 slides describe.
 
 The GitHub links below point to a fixed commit or release, so the files and hashes do not change if the source repository is updated.
 
 - [Part 1 samples (labs 1 to 4)](#part-1-labs-1-to-4)
 - [Part 2 samples (labs 5 to 8)](#part-2-labs-5-to-8)
+- [Part 3 (labs 9 to 12): no new samples, plus tools and one dummy file](#part-3-labs-9-to-12)
 
 ## Part 1 (labs 1 to 4)
 
@@ -98,6 +99,45 @@ Lab 8 uses the PDB of the vulnerable build to check your work. Use the rest only
 | 8 | `HEVD.pdb` (vulnerable) | `HEVD.3.00.zip`, `driver/vulnerable/x64/HEVD.pdb` | `7b952d86ef6971d0a21e3e20626f97780204b0211dc82cbd9ed5cb0eb2113ec9` |
 | 8 | `HEVD.pdb` (secure) | `HEVD.3.00.zip`, `driver/secure/x64/HEVD.pdb` | `f8c3076f7a88cb14d6360d8dd9f100ed57da9268a07963b2efb3836b9cc1b7e7` |
 
+## Part 3 (labs 9 to 12)
+
+Part 3 needs **no new samples**. It runs four files you already downloaded for parts 1 and 2. Check their hashes again before you run them.
+
+| Lab | File | From | SHA-256 |
+|---|---|---|---|
+| 9 | `track5_3.exe` | part 1, lab 1 | `39d74447634ca19efb165f12f1f0dc8adfdb42becee997f61fed3199725c8132` |
+| 10 | `CrackMe_By_InDuLgEo_V1.exe` (the packed original) | part 1, lab 4 | `cf93da2cdc4234e2c937823e97ecf869c0bfaaa875b1ef85aecd9dd475fafb8b` |
+| 11 | `checksum.exe` | part 2, lab 5 | `9a08155ddcd2b88164a9661fa19c491e6e4f6331d8b17851497eaaca7d765580` |
+| 12 | `flareon.exe`, `SuspiciousFile.txt.Encrypted` | part 2, lab 6 | `c9aabbac4cb7aa9bad44c57d86e20120d5b7516e9a3fc4c1c0bbbbab601bbc0d`, `469fd151afa6257826b8239fd7f2efd843aafad58c325c4f14decf3f836ef6c1` |
+
+The answer key for lab 9 is `track5_3.c` from the part 1 table: it shows the swapped `strncpy_s` arguments and why the port prints as -859045445.
+
+### Tools used in the slides
+
+| Tool | Download | File | SHA-256 |
+|---|---|---|---|
+| x64dbg snapshot 2026-05-27 | [x64dbg releases](https://github.com/x64dbg/x64dbg/releases) | `snapshot_2026-05-27_12-11.zip` | `d41966dfc5b435a372798245300ca0ab7bb8e48bdbf48512c6fb20fcca427697` |
+| ScyllaHide v1.4 | [ScyllaHide releases](https://github.com/x64dbg/ScyllaHide/releases) | `ScyllaHide_2023-03-24_13-03.zip` | `edeb0dd203fd1ef38e1404e8a1bd001e05c50b6096e49533f546d13ffdcb7404` |
+| UPX 5.2.0 | [UPX releases](https://github.com/upx/upx/releases/tag/v5.2.0) | `upx-5.2.0-win64.zip` | `b471ebf1b7f20f4a89150264ed9a008a2a5bfd247f3c6d1184a75bb59ca08f5d` |
+
+Copy the three files in the ScyllaHide zip's `x64dbg\x64\plugins\` folder into x64dbg's `release\x64\plugins\`. The x64dbg zip has no `plugins` folder, so create it first. ScyllaHide starts with the "VMProtect x86/x64" profile, which already hides the debugger: switch it to **Disabled** at the start of lab 10.
+
+UPX is only for the lab 10 prepare step, the same as part 1 lab 4: `upx -d -o CrackMe_By_InDuLgEo_V1.unpacked.exe CrackMe_By_InDuLgEo_V1.exe` keeps the packed file and writes the unpacked copy next to it, and the lab 10 SQL step reads that copy in Ghidra. In x64dbg, lab 10 always runs the packed original.
+
+### The lab 12 dummy file
+
+`flareon.exe` must only ever see one harmless file. Create it in PowerShell (two lines, CRLF endings, 140 bytes):
+
+```powershell
+New-Item -ItemType Directory -Force .\work\lab12 | Out-Null
+Set-Content -Path .\work\lab12\test.EncryptMe -Encoding ascii -Value @(
+  'analysis-by-hand part 3, lab 12.',
+  'This is a harmless test file. If you can read this line after decryption, the key from memory was right.')
+Get-FileHash .\work\lab12\test.EncryptMe -Algorithm SHA256
+```
+
+SHA-256 `2d543bc4f55dbe2d7b0d493ae52f8321674e8eba96d75c86ce3640f87e21680a`. Another hash usually means a byte order mark or different line endings: the file must be exactly 140 bytes.
+
 ## Folder layout used in the slides
 
 Put the files in this layout. Keep the PDBs and sources in `_instructor`, never next to a sample: Ghidra loads a matching PDB from the same folder automatically.
@@ -107,7 +147,7 @@ samples\
 ├─ lab1_track5_3\            track5_3.exe
 ├─ lab2_z0f_malware\         Dropper.Z0F, Malware.Z0F
 ├─ lab3_z0f_dll\             DLL.dll, RunDLL.exe
-├─ lab4_crackme_indulgeo\    CrackMe_By_InDuLgEo_V1.exe
+├─ lab4_crackme_indulgeo\    CrackMe_By_InDuLgEo_V1.exe (+ .unpacked.exe after you unpack it)
 ├─ lab5_languages\           checksum.exe, track7_3.exe, track8_main.exe, track9_3.exe
 ├─ lab6_encryptor\           flareon.exe, SuspiciousFile.txt.Encrypted
 ├─ lab7_toxicminer\          ToxicMiner.exe
@@ -120,6 +160,8 @@ samples\
    └─ lab8_hevd\
       ├─ vulnerable\         HEVD.pdb
       └─ secure\             HEVD.pdb
+work\                        part 3 outputs (next to samples\)
+└─ lab12\                    test.EncryptMe (the only file flareon.exe may touch)
 ```
 
 ## Checking a hash
